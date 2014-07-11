@@ -37,7 +37,11 @@ with fink :
 
 ~~~~
 sudo fink install opencv-dev
+~~~~
+
 with macport :
+
+~~~~
 sudo port install opencv
 ~~~~
 
@@ -65,6 +69,16 @@ If you see something like « can’t find Base/GemPixObj.h », you need to tweak
 You can combine options like :
 `configure --with-pd=/path/to/pd --with-gem=/path/to/gem`
 To see more option, run `configure --help`.
+
+On Mac OSX, depending on how `pd` and `Gem` are installed, you may have to add some options to `./configure`.
+For example, on my MacBookPro under 10.9 I configure with this line : 
+
+~~~~
+./configure --with-pd=/Applications/Pd-extended.app/Contents/Resources/include/pdextended/ --with-gem=/Applications/Pd-extended.app/Contents/Resources/include/Gem/ CXXFLAGS="-arch i386" LDFLAGS="-arch i386"
+~~~~
+The `-arch i386` flag is needed since my OSX is 64bit whereas my Pdextended in 32bit.
+Also I have to manually point to `pd` and `Gem` sources.
+
 
 Then you can install the package in the `pd/extra` directory with `sudo make install`.
 
