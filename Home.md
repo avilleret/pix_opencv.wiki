@@ -86,10 +86,10 @@ The `-arch i386` flag is needed since my OSX is 64bit whereas my Pdextended in 3
 Also I have to manually point to `pd` and `Gem` sources.
 
 
-More recent builds against Pd vanilla x64 might look like this: 
+More recent builds against Pd vanilla x64 AND to find OpenCV installed with Homebrew we might do something like this: 
 
 ~~~~
-./configure --with-pd=/Applications/Pd.app/Contents/Resources/include/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/
+./configure --with-pd=/Applications/Pd.app/Contents/Resources/include/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/ OPENCV_CFLAGS="-I/usr/local/Cellar/opencv/4.2.0_3/include/opencv4" OPENCV_LDFLAGS="-L/usr/local/lib" OPENCV_LIBS="-L/usr/local/lib" --with-extension=dylib
 ~~~~
 
 
