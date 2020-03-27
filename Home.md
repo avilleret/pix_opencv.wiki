@@ -86,6 +86,13 @@ The `-arch i386` flag is needed since my OSX is 64bit whereas my Pdextended in 3
 Also I have to manually point to `pd` and `Gem` sources.
 
 
+More recent builds against Pd vanilla x64 might look like this: 
+
+~~~~
+./configure --with-pd=/Applications/Pd.app/Contents/Resources/include/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/
+~~~~
+
+
 Then you can install the package in the `pd/extra` directory with `sudo make install`.
 
 ## Windows
