@@ -45,6 +45,12 @@ with macport :
 sudo port install opencv
 ~~~~
 
+with homebrew :
+
+~~~~
+brew install opencv
+~~~~
+
 ## Windows : 
 Download the binary release on opencv.org
 You can follow the quickstart guide on opencv.org to setup environment variables.
