@@ -85,15 +85,28 @@ For example, on my MacBookPro under 10.9 I configure with this line :
 The `-arch i386` flag is needed since my OSX is 64bit whereas my Pdextended in 32bit.
 Also I have to manually point to `pd` and `Gem` sources.
 
-
-More recent builds against Pd vanilla x64 AND to find OpenCV installed with Homebrew we might do something like this: 
-
-~~~~
-./configure --with-pd=/Applications/Pd.app/Contents/Resources/include/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/ OPENCV_CFLAGS="-I/usr/local/Cellar/opencv/4.2.0_3/include/opencv4" OPENCV_LDFLAGS="-L/usr/local/lib" OPENCV_LIBS="-L/usr/local/lib" --with-extension=dylib
-~~~~
-
-
 Then you can install the package in the `pd/extra` directory with `sudo make install`.
+
+
+## macOS 10.14 w Homebrew
+
+When using Homebrew you can install three different versions of OpenCV:
+`brew install opencv` installs opencv4
+`brew install opencv@3` installs opencv3
+`brew install opencv@2` installs opencv3
+
+At the time of this writing I have been unable to get pix_opencv to compile against any of them but below will document attempts.
+
+More recent builds against Pd vanilla x64 AND to find OpenCV v4 installed with Homebrew we might do something like this: 
+
+~~~~
+./configure OPENCV_CFLAGS="-I/usr/local/Cellar/opencv/4.2.0_3/include/opencv4" OPENCV_LIBS="-L/usr/local/Cellar/opencv/4.2.0_3/lib" --with-pd=/Applications/Pd.app/Contents/Resources/include/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/
+~~~~
+
+Unfortunately at this time pix_opencv builds fail against OpenCV4 and we are not sure when/if this will work. BUT in case you do want to attempt such a thing the above ./configure line will at least find OpenCV for you.
+
+
+
 
 ## Windows
 You need Visual C++ (at least the free express edition) to build pix_opencv on Windows.
