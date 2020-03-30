@@ -100,7 +100,7 @@ At the time of this writing I have been unable to get pix_opencv to compile agai
 More recent builds against Pd vanilla x64 AND to find OpenCV v4 installed with Homebrew we might do something like this: 
 
 ~~~~
-./configure OPENCV_CFLAGS="-I/usr/local/Cellar/opencv/4.2.0_3/include/opencv4" OPENCV_LIBS="-L/usr/local/Cellar/opencv/4.2.0_3/lib" --with-pd=/Applications/Pd.app/Contents/Resources/include/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/
+./configure OPENCV_CFLAGS="-I/usr/local/Cellar/opencv/4.2.0_3/include/opencv4" OPENCV_LIBS="-L/usr/local/Cellar/opencv/4.2.0_3/lib" CXXFLAGS="-std=c++11" --with-pd=/Applications/Pd.app/Contents/Resources/src/ --with-gem=/Users/megrimm/Documents/Pd/externals/Gem/stuff/include/Gem/
 ~~~~
 
 Unfortunately at this time pix_opencv builds fail against OpenCV4 and we are not sure when/if this will work. BUT in case you do want to attempt such a thing the above ./configure line will at least find OpenCV for you.
