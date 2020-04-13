@@ -105,8 +105,17 @@ More recent builds against Pd vanilla x64 AND to find OpenCV v4 installed with H
 
 Unfortunately at this time pix_opencv builds fail against OpenCV4 and we are not sure when/if this will work. BUT in case you do want to attempt such a thing the above ./configure line will at least find OpenCV for you.
 
+If you have a different version of opencv you have to modify the line accordingly to find your headers. To figure out what version you have you can do:
 
+`$ brew info opencv`
 
+You can then just change that first part to reflect where your install is.
+
+Also, the below line is an example of how to configure if your Pd app has not been renemed and Gem is installed via deken to your Pd.app extras folder.
+
+~~~~
+./configure OPENCV_CFLAGS="-I/usr/local/Cellar/opencv/4.3.0/include/opencv4" OPENCV_LIBS="-L/usr/local/Cellar/opencv/4.3.0/lib" CXXFLAGS="-std=c++11" --with-pd=/Applications/Pd-0.50-2.app/Contents/Resources/src/ --with-gem=/Applications/Pd-0.50-2.app/Contents/Resources/extra/Gem/include/Gem
+~~~~
 
 ## Windows
 You need Visual C++ (at least the free express edition) to build pix_opencv on Windows.
